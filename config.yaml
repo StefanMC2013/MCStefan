@@ -1,0 +1,62 @@
+# ============================================================
+#  Forex Trading Bot - Configuration
+# ============================================================
+
+trading:
+  mode: paper          # paper | live
+  base_currency: USD
+  initial_balance: 10000.0
+  max_open_positions: 5
+  pairs:
+    - EURUSD=X
+    - GBPUSD=X
+    - USDJPY=X
+    - AUDUSD=X
+    - USDCAD=X
+    - USDCHF=X
+    - NZDUSD=X
+    - EURGBP=X
+
+data:
+  timeframe: 1h          # 1m | 5m | 15m | 30m | 1h | 4h | 1d
+  history_bars: 500      # bars to fetch on startup
+  update_interval: 60    # seconds between live updates
+
+risk:
+  max_risk_per_trade: 0.02      # 2% of balance per trade
+  max_daily_loss: 0.05          # 5% daily drawdown limit
+  max_total_drawdown: 0.15      # 15% max total drawdown
+  default_stop_loss_pips: 30
+  default_take_profit_pips: 60
+  risk_reward_ratio: 2.0
+
+strategy:
+  name: combined          # ma_crossover | rsi | macd | bollinger | combined
+  # Moving Average Crossover
+  ma_fast: 9
+  ma_slow: 21
+  ma_signal: 5
+  # RSI
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_overbought: 70
+  # MACD
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  # Bollinger Bands
+  bb_period: 20
+  bb_std: 2.0
+  # ATR
+  atr_period: 14
+
+backtesting:
+  start_date: "2024-01-01"
+  end_date: "2025-01-01"
+  commission: 0.0001     # 1 pip spread/commission
+
+logging:
+  level: INFO
+  file: logs/forex_bot.log
+  max_bytes: 5242880    # 5 MB
+  backup_count: 3
